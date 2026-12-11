@@ -1,64 +1,64 @@
 # Candidate Matching Engine
 
-A Python-based project that explores how job requirements can be matched with candidate skills and experience.
+A Python-based candidate matching engine that compares job requirements with candidate skills and experience. Built as a foundation for exploring smarter, AI-assisted recruitment.
 
-The project starts with a simple command-line application and will gradually evolve into a more intelligent candidate-matching system, exploring how AI can improve recruitment and professional discovery.
+## Overview
 
-## Project Goal
+This project simulates a basic recruitment matching process. Recruiters can specify required skills and minimum years of experience, and the application identifies candidates who meet those requirements.
 
-Traditional recruitment processes often rely heavily on keyword matching, which can overlook candidates with relevant skills and transferable experience.
-
-The goal of this project is to build a foundation for a candidate-matching system that evaluates candidate profiles against job requirements and identifies relevant matches.
+The goal is to build a functional foundation using Python fundamentals before gradually introducing AI-powered matching capabilities.
 
 ## Current Features
 
-The initial version is focused on Python fundamentals:
+- Candidate profiles represented using Python dictionaries.
+- Multiple candidate records stored in a list.
+- Recruiter input for required skills and minimum experience.
+- Candidate filtering based on skills and experience.
+- Input validation and error handling.
+- Reusable functions for matching candidates and displaying results.
+- Unit testing using Python's built-in `unittest` framework.
 
-- Candidate profiles represented using dictionaries.
-- Multiple candidate records stored in lists.
-- Skill matching against specified job requirements.
-- Conditional logic to evaluate matches.
-- Iteration through candidate profiles.
-- Displaying matching candidates and their relevant skills.
+## Testing
 
-## Technology Stack
+The project currently includes **8 unit tests** covering:
+
+- Successful candidate matching.
+- No matching candidates.
+- Minimum experience requirements.
+- Missing required skills.
+- Valid and invalid skills input.
+- Valid and invalid experience input.
+
+Run the test suite from the project root:
+
+```bash
+python -m unittest discover -s src -p "test_*.py" -v
+```
+
+## Technologies
 
 - Python
+- unittest
 
-## Planned Development
+## Project Roadmap
 
-The project will evolve through several stages:
+**Version 1 – Python Fundamentals (Completed)**
+- Build the basic candidate matching engine.
+- Implement skill and experience filtering.
+- Add input validation and error handling.
+- Introduce automated unit testing.
 
-**Version 1 – Python Fundamentals**
-- Build candidate data structures.
-- Implement basic skill-matching logic.
-- Display matching candidates through a command-line interface.
+**Version 2 – Code Quality and Improvements**
+- Improve application structure.
+- Expand test coverage.
+- Introduce more robust data handling.
 
-**Version 2 – Application Improvements**
-- Introduce input validation and error handling.
-- Improve code organization using functions and modules.
-- Add automated tests.
-- Expand matching criteria beyond basic skill comparisons.
-
-**Version 3 – AI-Assisted Matching**
-- Explore semantic matching and text embeddings.
-- Investigate how large language models can interpret candidate experience.
-- Generate explanations for why a candidate matches a particular role.
-- Explore more intelligent ways of matching skills and transferable experience.
-
-## Learning Objectives
-
-This project is also a practical way to strengthen my Python programming skills while exploring the foundations of AI engineering.
-
-Key areas of learning include:
-- Python programming and problem-solving.
-- Data structures and algorithms.
-- Search and matching logic.
-- AI-assisted applications and semantic search.
-- Building and improving software incrementally.
+**Version 3 – AI-Powered Matching**
+- Explore semantic matching and embeddings.
+- Integrate Large Language Models (LLMs).
+- Generate explanations for candidate recommendations.
+- Explore smarter recruitment discovery workflows.
 
 ## Project Status
 
-Currently in initial development.
-
-This is an evolving project, with new functionality and improvements introduced as development progresses.
+Version 1 completed. Future development will explore AI-assisted recruitment matching.
