@@ -4,10 +4,27 @@ candidates =[
     {"name" : "Kate", "experience": 6, "skills" : ["Java", "Kotlin", "Python"]}
 ]
 
-required_skills = input("Enter Skills: ")
-min_experience = int(input("Enter Minimum Years of Experience:"))
 
-skills_list = [skill.strip() for skill in required_skills.split(",")]
+def get_required_skills():
+    while (True):
+        required_skills = input("Enter Skills: ")
+        cleaned_list = [skill.strip() for skill in required_skills.split(",")]
+        if (required_skills and
+                not any(skill == "" for skill in cleaned_list) ):
+            return cleaned_list
+        else:
+            print("Invalid Skills. Please enter valid skills")
+
+def get_min_experience():
+    while(True):
+        try:
+            min_experience = int(input("Enter Minimum Years of Experience:"))
+            if(min_experience < 0):
+                raise ValueError("Minimum Experience cannot be negative")
+            else:
+                return min_experience
+        except ValueError:
+                print("Invalid Input. Please enter valid, non-negative number")
 
 def find_matching_candidates(candidates, required_skills, min_experience):
     matching_candidates = []
@@ -18,6 +35,7 @@ def find_matching_candidates(candidates, required_skills, min_experience):
         for skill in required_skills:
             if (skill not in candidate["skills"] ):
                 is_match = False
+                break
         if (is_match):
             matching_candidates.append(candidate)
     return matching_candidates
@@ -32,6 +50,6 @@ def display_matched_candidates(matching_candidates):
     else:
         print("Candidate not found")
 
-results = find_matching_candidates(candidates = candidates, required_skills = skills_list,
-                                   min_experience = min_experience)
+results = find_matching_candidates(candidates = candidates, required_skills = get_required_skills(),
+                                   min_experience = get_min_experience())
 display_matched_candidates(results)
