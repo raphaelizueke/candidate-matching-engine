@@ -1,5 +1,7 @@
 import unittest
-from src.main import find_matching_candidates
+from unittest.mock import patch
+
+from src.main import find_matching_candidates,get_required_skills,get_min_experience
 
 class TestCandidateMatching(unittest.TestCase):
 
@@ -36,3 +38,25 @@ class TestCandidateMatching(unittest.TestCase):
         result = find_matching_candidates(candidates= test_candidates, required_skills=["excel"],
                                           min_experience= 9)
         self.assertEqual(result, [])
+
+    def test_get_required_skills_input(self):
+        with patch("builtins.input",  return_value = "Java, Spring"):
+            result = get_required_skills()
+        self.assertEqual(result, ["Java", "Spring"])
+
+    def test_get_required_skills_invalid_skill(self):
+        with patch("builtins.input", side_effect = ["Java,,Spring", "Java,Spring"]):
+            result = get_required_skills()
+        self.assertEqual(result, ["Java", "Spring"])
+
+    def test_get_min_experience_is_integer(self):
+        with patch("builtins.input", return_value = "5"):
+            result = get_min_experience()
+        self.assertIsInstance(result, int)
+        self.assertEqual(result, 5)
+
+    def test_get_min_experience_invalid_input(self):
+        with patch("builtins.input", side_effect = ["abc", "-3", "5"]):
+            result = get_min_experience()
+        self.assertIsInstance(result, int)
+        self.assertEqual(result, 5)
