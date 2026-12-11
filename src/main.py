@@ -4,21 +4,23 @@ candidates =[
     {"name" : "Kate", "experience": 6, "skills" : ["Java", "Kotlin", "Python"]}
 ]
 
-for candidate in candidates:
-    print("\n" + "Name :" + f"{candidate["name"]}" + "\n" + "Experience: " + f"{candidate["experience"]}"
-    + "\n" + "Skills:" + ",".join(candidate["skills"]));
-
-for candidate in candidates:
-    if("Java" in candidate["skills"]):
-        print(candidate["name"]);
-
 required_skills = ["Java", "Spring"];
-for candidate in candidates:
-    is_match = True;
-    for skill in required_skills:
-        if(skill not in candidate["skills"]):
-            is_match = False;
-    if(is_match):
-        print(f"\n{candidate["name"]}"  
-              f"\nExperience: {candidate["experience"]}"
-              f"\nSkills:" + ",".join(candidate["skills"]))
+
+def find_matching_candidates(candidates, required_skills):
+    matching_candidates = [];
+    for candidate in candidates:
+        is_match = True;
+        for skill in required_skills:
+            if (skill not in candidate["skills"]):
+                is_match = False;
+        if (is_match):
+            matching_candidates.append(candidate);
+    return matching_candidates;
+
+results = find_matching_candidates(candidates, required_skills);
+
+for candidate in results:
+    print(f"Candidate Name: {candidate['name']}"
+          f" \nExperience: {candidate['experience']}"
+          f" \nSkills: { ',' .join(candidate['skills'])}"
+          )
