@@ -50,6 +50,8 @@ def display_matched_candidates(matching_candidates):
     else:
         print("Candidate not found")
 
-results = find_matching_candidates(candidates = candidates, required_skills = get_required_skills(),
+#run only on main not imports
+if __name__ == "__main__":
+    results = find_matching_candidates(candidates = candidates, required_skills = get_required_skills(),
                                    min_experience = get_min_experience())
-display_matched_candidates(results)
+    display_matched_candidates(results)
